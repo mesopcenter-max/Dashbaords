@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import Header from './Component/Header'
+import Header from './Components/Header/Header'
 
 function App() {
 

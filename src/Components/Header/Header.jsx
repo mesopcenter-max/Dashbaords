@@ -1,7 +1,7 @@
 
 import React from "react";
-import HAL_logo from "../assets/HAL_logo.svg";
-import "../Styles/Header.css";
+import HAL_logo from "./Images/HAL_logo.svg";
+import "../Header/Header.css";
 
 export default function Header() {
   return (
