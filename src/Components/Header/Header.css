@@ -4,9 +4,11 @@
   grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
   height: 55px;
-  padding: 0 20px;
+  padding: 0 20px 0 0;
   background-color: #ffffff;
   border-bottom: 1px solid #ddd;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 .header-logo {

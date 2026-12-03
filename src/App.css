@@ -1,0 +1,91 @@
+/* HAL Colors */
+
+:root {
+    /* Base */
+    --white: #FFFFFF;
+    --background: #F5F7FA;
+    --surface: #FAFBFD;
+
+    /* Text */
+    --text: #333333;
+    --gray: #74777C;
+    --muted: #92979C;
+
+    /* Primary */
+    --blue: #2281DA;
+    --light-blue: #D0DFF8;
+
+    /* Status */
+    --green: #39B98A;
+    --red: #D9575D;
+    --orange: #E8983D;
+
+    /* Status Backgrounds */
+    --green-light: #E7F8F1;
+    --red-light: #FCEBEC;
+    --orange-light: #FFF5E3;
+    --blue-light: #EAF2FF;
+    --gray-light: #F0F2F5;
+
+    /* Borders */
+    --border: #E9EDF2;
+    --divider: #E5E9EF;
+
+    /* Progress */
+    --progress-track: #F0F2F5;
+    --progress-neutral: #252B38;
+
+    /* Shadows */
+    --shadow: rgba(30, 50, 80, 0.04);
+}
+
+/* ==============================
+   GLOBAL SCROLLBAR
+============================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f3f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #a8b0b8;
+    border-radius: 10px;
+    border: 2px solid #f1f3f5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6f7a85;
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #a8b0b8 #f1f3f5;
+}
+
+html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+}
+
+.app-content {
+    flex: 1;
+    min-height: 0;      /* lets this area shrink and scroll */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
