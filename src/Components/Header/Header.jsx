@@ -1,5 +1,4 @@
 
-import React from "react";
 import HAL_logo from "./Images/HAL_logo.svg";
 import "../Header/Header.css";
 

@@ -1,0 +1,19 @@
+@import url("../../App.css");
+
+.main-cont {
+    flex-shrink: 0;
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+    padding: 5px 8px;
+    width: 100%;
+    box-sizing: border-box;
+
+    p {
+        font-size: 12px;
+        text-align: left;
+        font-weight: 500;
+        font-family: 'Times New Roman', Times, serif;
+        color: var(--color-text);
+        margin: 0;
+    }
+}
