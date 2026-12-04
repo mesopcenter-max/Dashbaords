@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from "recharts";
 import Header from "../Components/Header/Header";
-import "./MaintenanceDashboard.css";
 import Footer from "../Components/Footer/Footer";
+import "./MaintenanceDashboard.css";
+
 
 
 const forecastData = [
@@ -24,6 +25,30 @@ const lineItems = [
 ];
 
 const PAGE_SIZE = 4;
+
+function LiveClock() {
+    const [time, setTime] = useState(new Date());
+    useEffect(() => {
+        const timer = setInterval(() => setTime(new Date()), 1000);
+        return () => clearInterval(timer);
+    }, []);
+    return <span className="md-live">● LIVE | {time.toLocaleTimeString("en-IN")}</span>;
+}
+
+function TopBar() {
+    return (
+        <div className="md-topbar">
+            <div style={{display :"flex", alignItems: "center"}}>
+                <div style={{ display: "flex", alignItems: "center" , gap: "6px" }}>
+                    <img style={{height: "15px"}} src="/home.svg" alt="" />
+                    <img style={{height: "10px"}} src="/right-Icon.svg" alt="" />
+                </div>
+                <b className="md-page-title">Maintenance Dashboard</b>
+            </div>
+            <LiveClock />
+        </div>
+    );
+}
 
 /* ---------- KPI cards ---------- */
 
@@ -312,6 +337,7 @@ export default function MaintenanceDashboard() {
     return (
         <>
         <Header/>
+        <TopBar />
             <KpiCards />
             <div className="md-sections">
                 <div className="md-middle">
