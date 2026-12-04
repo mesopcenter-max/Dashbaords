@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from "recharts";
+import Header from "../Components/Header/Header";
 import "./MaintenanceDashboard.css";
+import Footer from "../Components/Footer/Footer";
+
 
 const forecastData = [
     { month: "JAN", value: 52 }, { month: "FEB", value: 72 },
@@ -308,6 +311,7 @@ function LineItemsTable({ items }) {
 export default function MaintenanceDashboard() {
     return (
         <>
+        <Header/>
             <KpiCards />
             <div className="md-sections">
                 <div className="md-middle">
@@ -316,6 +320,7 @@ export default function MaintenanceDashboard() {
                 </div>
                 <LineItemsTable items={lineItems} />
             </div>
+        <Footer/>
         </>
     );
 }

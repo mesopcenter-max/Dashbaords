@@ -68,12 +68,12 @@
     scrollbar-color: #a8b0b8 #f1f3f5;
 }
 
-html, body, #root {
+/* html, body, #root {
     height: 100%;
     margin: 0;
     padding: 0;
     overflow: hidden;
-}
+} */
 
 .app-layout {
     display: flex;
