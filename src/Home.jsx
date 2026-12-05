@@ -29,9 +29,13 @@ function Home() {
           <button onClick={() => navigate("/ManagementReviewDashboard")}>
             Management Review Dashboard
           </button>
+
+          <button onClick={() => navigate("/ProductionFlow")}>
+            Digital Twin | Plant Visualization
+          </button>
         </div>
       </div>
-      <Footer/>
+      <Footer />
     </>
   );
 }

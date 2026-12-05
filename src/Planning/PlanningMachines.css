@@ -1,0 +1,344 @@
+/* =========================================
+   PLANNING — INDIVIDUAL MACHINE DETAILS
+========================================= */
+
+.pm-page {
+  --pm-border: #e3e6ef;
+  --pm-text: #1c2233;
+  --pm-muted: #7b8196;
+  --pm-blue: #2f5fb3;
+  --pm-green: #16a34a;
+  --pm-orange: #f08a00;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 16px 18px;
+  border: 1px solid var(--pm-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--pm-text);
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 12px;
+}
+
+.pm-page *,
+.pm-page *::before,
+.pm-page *::after {
+  box-sizing: border-box;
+}
+
+.pm-page h2,
+.pm-page h3,
+.pm-page p,
+.pm-page dl,
+.pm-page dd {
+  margin: 0;
+}
+
+/* ---------- header ---------- */
+
+.pm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pm-title {
+  color: var(--pm-blue);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-align: left;
+  text-underline-offset: 3px;
+}
+
+.pm-subtitle {
+  margin-top: 6px;
+  color: var(--pm-muted);
+  font-size: 11px;
+}
+
+.pm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1.5px solid #22c55e;
+  border-radius: 20px;
+  background: #fff;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pm-pill i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* ---------- machine cards ---------- */
+
+.pm-machines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.pm-machine {
+  padding: 12px 14px 12px;
+  border: 1px solid var(--pm-border);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(20, 30, 70, 0.08);
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.pm-machine:hover {
+  box-shadow: 0 3px 10px rgba(20, 30, 70, 0.14);
+}
+
+.pm-machine:focus-visible {
+  outline: 2px solid var(--pm-blue);
+  outline-offset: 1px;
+}
+
+.pm-machine-active {
+  border-color: var(--pm-blue);
+  box-shadow: 0 3px 10px rgba(47, 95, 179, 0.22);
+}
+
+.pm-machine-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pm-machine-head h3 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pm-active-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid #86e0a6;
+  border-radius: 12px;
+  background: #f0fbf4;
+  color: #15803d;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pm-active-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.pm-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pm-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+}
+
+.pm-row dt {
+  color: var(--pm-muted);
+}
+
+.pm-row dd {
+  color: #111;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* schedule status */
+
+.pm-schedule {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600 !important;
+}
+
+.pm-schedule-ok {
+  color: var(--pm-green) !important;
+}
+
+.pm-schedule-delay {
+  color: var(--pm-orange) !important;
+}
+
+.pm-schedule-icon {
+  position: relative;
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  font-style: normal;
+}
+
+/* green square with a tick */
+.pm-schedule-ok .pm-schedule-icon {
+  background: var(--pm-green);
+}
+
+.pm-schedule-ok .pm-schedule-icon::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 3.5px;
+  width: 3px;
+  height: 6px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+/* orange clock */
+.pm-schedule-delay .pm-schedule-icon {
+  border: 1.5px solid var(--pm-orange);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.pm-schedule-delay .pm-schedule-icon::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 3.5px;
+  width: 2px;
+  height: 4px;
+  border-left: 1.5px solid var(--pm-orange);
+  border-bottom: 1.5px solid var(--pm-orange);
+}
+
+/* ---------- chart card ---------- */
+
+.pm-chart-card {
+  padding: 14px 14px 10px;
+  border: 1px solid var(--pm-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pm-chart-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.pm-chart-top h3 {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.pm-chart-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+  color: #444;
+  font-size: 9.5px;
+}
+
+.pm-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-radius: 50%;
+}
+
+.pm-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 10px;
+  color: #333;
+}
+
+.pm-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pm-legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.pm-chart {
+  width: 100%;
+  height: 300px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .pm-machines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pm-chart {
+    height: 280px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .pm-page {
+    padding: 12px 10px 14px;
+  }
+
+  .pm-machines {
+    grid-template-columns: 1fr;
+  }
+
+  .pm-pill {
+    white-space: normal;
+  }
+
+  .pm-chart {
+    height: 240px;
+  }
+
+  .pm-legend {
+    gap: 6px 14px;
+  }
+}

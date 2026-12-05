@@ -1,0 +1,154 @@
+/* =========================================
+   PRODUCTION FLOW — STAGE BAR
+========================================= */
+
+.pf-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 10px;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1c2233;
+}
+
+.pf-wrapper *,
+.pf-wrapper *::before,
+.pf-wrapper *::after {
+  box-sizing: border-box;
+}
+
+.pf-bar {
+  display: flex;
+  gap: 14px;
+  padding: 6px 4px 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+/* ---------- card ---------- */
+
+.pf-card {
+  display: flex;
+  flex: 1 0 150px;
+  flex-direction: column;
+  align-items: center;
+  min-height: 150px;
+  padding: 16px 10px 14px;
+  border: 1.5px solid var(--pf-border);
+  border-radius: 14px;
+  background: var(--pf-bg);
+  color: inherit;
+  font-family: inherit;
+  text-align: center;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.pf-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(20, 30, 70, 0.14);
+}
+
+.pf-card:focus-visible {
+  outline: 2px solid var(--pf-accent);
+  outline-offset: 2px;
+}
+
+.pf-card-active {
+  border: 2px solid var(--pf-accent);
+  box-shadow: 0 6px 16px rgba(20, 30, 70, 0.16);
+}
+
+/* ---------- icon ---------- */
+
+.pf-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--pf-accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(20, 30, 70, 0.18);
+}
+
+.pf-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ---------- text ---------- */
+
+.pf-meta {
+  margin-bottom: 8px;
+  color: #444b60;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.pf-title {
+  color: #111;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* =========================================
+   PAGE PANEL
+========================================= */
+
+.pf-panel {
+  min-height: 200px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .pf-bar {
+    gap: 12px;
+  }
+
+  .pf-card {
+    flex-basis: 160px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .pf-wrapper {
+    padding: 10px 6px;
+  }
+
+  .pf-card {
+    flex-basis: 145px;
+    min-height: 138px;
+    padding: 14px 8px 12px;
+  }
+
+  .pf-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 10px;
+  }
+
+  .pf-title {
+    font-size: 13.5px;
+  }
+
+  .pf-placeholder {
+    padding: 20px 16px;
+  }
+}

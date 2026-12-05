@@ -13,12 +13,8 @@ import "./ManagementReview.css";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
 
-/* =========================================
-   CONSTANTS
-========================================= */
-
-const PAGE_SIZE = 5; // rows per page (change as needed)
-const CURRENT_USER = "Cooper"; // default commenter name (replace with logged-in user)
+const PAGE_SIZE = 5;
+const CURRENT_USER = "Cooper";
 
 const SHIFTS = ["All", "Shift A", "Shift B", "Shift C"];
 const PERIODS = ["Daily Review", "Weekly Review", "Monthly Review"];
@@ -64,7 +60,6 @@ const ISSUE_TYPES = [
   "Decision",
 ];
 
-/* ---------- KPI cards (values change with the reporting period) ---------- */
 const KPI_CARDS = [
   {
     key: "otd",
@@ -113,7 +108,6 @@ const KPI_VALUES = {
   },
 };
 
-/* ---------- Orders (proper object format, ISO dates) ---------- */
 const ORDERS = [
   {
     id: 1,
@@ -381,7 +375,6 @@ const ORDERS = [
   },
 ];
 
-/* ---------- Issues (with type + detail data for the popup) ---------- */
 const ISSUES = [
   {
     id: 1,
@@ -429,7 +422,11 @@ const ISSUES = [
       since: "11:00 AM",
       task: "Supplier Follow-up & Alternate Sourcing",
     },
-    resolution: { hours: "24:00", expected: "Tomorrow, 11:00 AM", progress: 20 },
+    resolution: {
+      hours: "24:00",
+      expected: "Tomorrow, 11:00 AM",
+      progress: 20,
+    },
   },
   {
     id: 4,
@@ -477,18 +474,20 @@ const ISSUES = [
       since: "08:30 AM",
       task: "Shutdown Window Negotiation & Spares Check",
     },
-    resolution: { hours: "08:30", expected: "Tomorrow, 09:00 AM", progress: 60 },
+    resolution: {
+      hours: "08:30",
+      expected: "Tomorrow, 09:00 AM",
+      progress: 60,
+    },
   },
 ];
 
-/* ---------- Chart data ---------- */
 const OCTOBER_RAW = [
   20, 25, 26, 29, 30, 49, 33, 41, 52, 31, 38, 33, 36, 47, 52, 37, 45, 84, 38,
   44, 48, 52, 47, 46, 43, 50, 52, 40, 58, 63, 24, 31, 32, 31, 27, 26, 27, 72,
   44, 43, 66, 59, 55, 52, 54, 55, 50, 53, 47, 52, 49, 56,
 ];
 
-// deterministic placeholder series for the other months (replace with API data)
 const buildSeries = (seed) => {
   let s = seed * 9301 + 49297;
   const rand = () => {
@@ -527,17 +526,12 @@ const getForecast = (month, data) => {
   };
 };
 
-/* =========================================
-   HELPERS
-========================================= */
-
 const formatDate = (iso) => {
   if (!iso) return "";
   const [y, m, d] = iso.split("-");
   return `${d}/${MON_SHORT[Number(m) - 1]}/${y}`;
 };
 
-// "2026-11-12" -> "12 NOV 2026"
 const formatLong = (iso) => {
   if (!iso) return "";
   const [y, m, d] = iso.split("-");
@@ -586,7 +580,6 @@ const escapeHtml = (s) =>
       ],
   );
 
-// opens a print view of the work order (user can "Save as PDF")
 const exportOrderPdf = (order, orderComments) => {
   const w = window.open("", "_blank");
   if (!w) return;
@@ -615,7 +608,8 @@ const exportOrderPdf = (order, orderComments) => {
         )
         .join("")}`
     : "";
-  w.document.write(`<!doctype html><html><head><title>${escapeHtml(order.orderNo)}</title>
+  w.document
+    .write(`<!doctype html><html><head><title>${escapeHtml(order.orderNo)}</title>
 <style>body{font-family:Arial,sans-serif;padding:32px;color:#1c2233}h1{font-size:20px}
 table{border-collapse:collapse;width:100%;margin-top:12px}td{border:1px solid #ddd;padding:8px 10px;font-size:13px}
 td:first-child{width:35%;background:#f3f4fa;font-weight:bold}small{color:#777}</style></head>
@@ -627,7 +621,6 @@ ${commentHtml}</body></html>`);
   w.print();
 };
 
-/* ---------- Customer format downloads (upload icon menu) ---------- */
 const FORMATS = [
   {
     key: "internal",
@@ -677,7 +670,6 @@ const FORMATS = [
   },
 ];
 
-/* ---------- Inline icons ---------- */
 const Svg = ({ children, size = 18, ...rest }) => (
   <svg
     width={size}
@@ -743,7 +735,6 @@ const DownloadIcon = (p) => (
 
 const FORMAT_ICONS = { doc: DocIcon, share: ShareIcon, person: PersonIcon };
 
-/* Table columns: label, filterable text, raw sort value */
 const COLUMNS = [
   {
     key: "orderNo",
@@ -827,10 +818,6 @@ const ChartTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;
   return <div className="mrd-chart-tooltip">{payload[0].value}%</div>;
 };
-
-/* =========================================
-   COMPONENT
-========================================= */
 
 export default function ManagementReviewDashboard() {
   const [shift, setShift] = useState("All");
@@ -1542,7 +1529,7 @@ export default function ManagementReviewDashboard() {
               ))}
             </ul>
 
-            <select
+            {/* <select
               className="mrd-issue-type-select"
               value={newIssueType}
               onChange={(e) => {
@@ -1574,7 +1561,7 @@ export default function ManagementReviewDashboard() {
               </button>
             </div>
 
-            {issueError && <p className="mrd-issue-error">{issueError}</p>}
+            {issueError && <p className="mrd-issue-error">{issueError}</p>} */}
           </aside>
         </div>
       </main>
@@ -1647,7 +1634,9 @@ export default function ManagementReviewDashboard() {
                 <div>
                   <div className="mrd-wo-label">CUSTOMER</div>
                   <div className="mrd-wo-value mrd-wo-customer">
-                    <span className="mrd-wo-logo">{modalOrder.customerCode}</span>
+                    <span className="mrd-wo-logo">
+                      {modalOrder.customerCode}
+                    </span>
                     {modalOrder.customerName}
                   </div>
                 </div>
@@ -1826,7 +1815,9 @@ export default function ManagementReviewDashboard() {
                 />
               </label>
 
-              {commentError && <p className="mrd-field-error">{commentError}</p>}
+              {commentError && (
+                <p className="mrd-field-error">{commentError}</p>
+              )}
             </div>
 
             <div className="mrd-modal-foot">
@@ -1944,7 +1935,9 @@ export default function ManagementReviewDashboard() {
 
                   <div className="mrd-resolution-bar">
                     <span
-                      style={{ width: `${modalIssue.resolution?.progress || 0}%` }}
+                      style={{
+                        width: `${modalIssue.resolution?.progress || 0}%`,
+                      }}
                     />
                   </div>
                 </section>

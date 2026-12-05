@@ -1,0 +1,322 @@
+/* =========================================
+   HEAT TREATMENT — INDIVIDUAL MACHINE DETAILS
+   (all class names start with "ht-")
+========================================= */
+
+.ht-page {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 16px 18px;
+  border: 1px solid #e3e6ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c2233;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 12px;
+}
+
+.ht-page *,
+.ht-page *::before,
+.ht-page *::after {
+  box-sizing: border-box;
+}
+
+.ht-page h2,
+.ht-page h3,
+.ht-page p {
+  margin: 0;
+}
+
+/* ---------- Header ---------- */
+
+.ht-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ht-title {
+  color: #2f5fb3;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ht-subtitle {
+  margin-top: 6px;
+  color: #7b8196;
+  font-size: 11px;
+}
+
+.ht-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1.5px solid #22c55e;
+  border-radius: 20px;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ht-pill i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* ---------- Machine cards (3 per row) ---------- */
+
+.ht-machines {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.ht-machine {
+  padding: 12px 14px;
+  border: 1px solid #e3e6ef;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(20, 30, 70, 0.08);
+}
+
+.ht-machine-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ht-machine-head h3 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Badge: Warning (orange) / Active (green) */
+
+.ht-badge {
+  padding: 3px 10px;
+  border: 1px solid;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ht-badge-warning {
+  border-color: #f5b46a;
+  background: #fff6ec;
+  color: #ea7a0c;
+}
+
+.ht-badge-active {
+  border-color: #86e0a6;
+  background: #f0fbf4;
+  color: #15803d;
+}
+
+/* Label / value rows */
+
+.ht-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ht-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+}
+
+.ht-label {
+  color: #7b8196;
+}
+
+.ht-value {
+  color: #111;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Delay / On track message */
+
+.ht-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.ht-status i {
+  font-style: normal;
+}
+
+.ht-status-warning {
+  color: #ea7a0c;
+}
+
+.ht-status-warning i {
+  font-size: 9px;
+}
+
+.ht-status-active {
+  color: #16a34a;
+}
+
+/* small green square with a white tick */
+.ht-status-active i {
+  display: grid;
+  place-items: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 8px;
+}
+
+/* Progress bar at the bottom of the card */
+
+.ht-bar {
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e5e7eb;
+}
+
+.ht-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.ht-bar-warning {
+  background: #ef4444;
+}
+
+.ht-bar-active {
+  background: #22c55e;
+}
+
+/* ---------- Chart card ---------- */
+
+.ht-chart-card {
+  padding: 14px 14px 10px;
+  border: 1px solid #e3e6ef;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.ht-chart-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.ht-chart-top h3 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ht-chart-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+  color: #444;
+  font-size: 9.5px;
+}
+
+.ht-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 4px;
+  border-radius: 50%;
+}
+
+.ht-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: #333;
+  font-size: 10px;
+}
+
+.ht-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.ht-legend i {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.ht-chart {
+  width: 100%;
+  height: 300px;
+}
+
+/* =========================================
+   TABLET (2 cards per row)
+========================================= */
+
+@media (max-width: 1024px) {
+  .ht-machines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ht-chart {
+    height: 280px;
+  }
+}
+
+/* =========================================
+   MOBILE (1 card per row)
+========================================= */
+
+@media (max-width: 640px) {
+  .ht-page {
+    padding: 12px 10px 14px;
+  }
+
+  .ht-machines {
+    grid-template-columns: 1fr;
+  }
+
+  .ht-pill {
+    white-space: normal;
+  }
+
+  .ht-chart {
+    height: 240px;
+  }
+
+  .ht-legend {
+    gap: 6px 14px;
+  }
+}

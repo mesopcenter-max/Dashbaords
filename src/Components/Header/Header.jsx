@@ -11,7 +11,7 @@ export default function Header() {
       </div>
 
       <div className="header-title">
-        <h2>HAL OpCenter</h2>
+        <h2>HAL Foundry & Forge</h2>
       </div>
 
       <div className="header-user">
