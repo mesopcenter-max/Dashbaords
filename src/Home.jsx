@@ -30,6 +30,14 @@ function Home() {
             Management Review Dashboard
           </button>
 
+          <button onClick={() => navigate("/ProductionDashboard")}>
+            ProductionDashboard
+          </button>
+
+          <button onClick={() => navigate("/OEEDashboard")}>
+            OEEDashboard
+          </button>
+
           <button onClick={() => navigate("/ProductionFlow")}>
             Digital Twin | Plant Visualization
           </button>

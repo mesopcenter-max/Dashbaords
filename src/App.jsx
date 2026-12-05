@@ -5,6 +5,9 @@ import MaintenanceDashboard from "./Maintenance_Dashboard/MaintenanceDashboard.j
 import BottleneckDashboard from "./Bottleneck_Dashboard/BottleneckDashboard.jsx";
 import SupervisorDashboard from "./Supervisor_Dashboard/SupervisorDashboard.jsx";
 import ManagementReviewDashboard from "./Management_Review/ManagementReview.jsx";
+import ProductionDashboard from "./Production_Dashboard/ProductionDashboard.jsx";
+import OEEDashboard from "./OEEDashboard/OEEDashboard.jsx";
+
 import Home from "./Home.jsx";
 import ProductionFlow from "./Digital_Twin/ProductionFlow.jsx";
 
@@ -17,6 +20,8 @@ export default function App() {
       <Route path="/ManagementReviewDashboard" element={<ManagementReviewDashboard />} />
       <Route path="/BottleneckDashboard" element={<BottleneckDashboard />}/>
       <Route path="/SupervisorDashboard" element={<SupervisorDashboard />}/>
+      <Route path="/ProductionDashboard" element={<ProductionDashboard />}/>
+      <Route path="/OEEDashboard" element={<OEEDashboard />}/>
       <Route path="/ProductionFlow" element={<ProductionFlow />}/>
 
     </Routes>
