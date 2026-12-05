@@ -1,0 +1,475 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* OEEDashboard - Tayyab */
+
+/* ---------- Base ---------- */
+.oe-page {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 10px 25px;
+    background: #f5f6fa;
+    font: 12px/1.3 "Inter", Arial, sans-serif;
+    color: #222;
+    text-align: left;
+}
+
+.oe-box {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 10px 12px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 63, 135, 0.07);
+}
+
+.oe-page h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #111;
+}
+
+.oe-page p {
+    margin: 0;
+}
+
+/* ---------- Top bar ---------- */
+.oe-top,
+.oe-filters,
+.oe-stat-head,
+.oe-overview-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.oe-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2c6496;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.oe-filters select {
+    padding: 4px 8px;
+    background: #f8fafc;
+    border: 1px solid #ccd5e0;
+    border-radius: 5px;
+    font: inherit;
+    color: #222;
+}
+
+.oe-chip,
+.oe-export {
+    padding: 5px 14px;
+    background: #eef5fd;
+    border: 1px solid #003f87;
+    border-radius: 20px;
+    font: 500 12px "Inter", Arial, sans-serif;
+    color: #003f87;
+    cursor: pointer;
+}
+
+.oe-chip.active {
+    background: #003f87;
+    color: #fff;
+}
+
+.oe-export {
+    background: #0a9d7a;
+    border-color: #0a9d7a;
+    color: #fff;
+}
+
+/* ---------- Overview ---------- */
+.oe-overview-head {
+    margin-bottom: 8px;
+}
+
+.oe-page .oe-overview-head h3 {
+    margin: 0;
+}
+
+.oe-dates {
+    padding: 3px 10px;
+    border: 1px solid #e3e8ef;
+    border-radius: 6px;
+    color: #334e68;
+}
+
+.oe-overview {
+    display: grid;
+    grid-template-columns: 170px repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.oe-gauge-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid #5a63b0;
+    border-radius: 8px;
+}
+
+.oe-gauge {
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#0077b6 87%, #e8f3fa 0);
+}
+
+.oe-gauge>div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 82px;
+    height: 82px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.oe-gauge b {
+    font-size: 20px;
+}
+
+.oe-gauge small,
+.oe-gauge span {
+    font-size: 10px;
+    color: #6b7280;
+}
+
+.oe-healthy {
+    padding: 2px 14px;
+    background: #dff7d6;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #236b0f;
+}
+
+.oe-factor {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fdfdfd;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='0.025' stroke-width='6'%3E%3Cpath d='M0 30L60 0L120 30L60 60Z'/%3E%3Cpath d='M30 30L60 15L90 30L60 45Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.oe-factor>b {
+    font-size: 13px;
+}
+
+.oe-factor strong {
+    font-size: 28px;
+    line-height: 1;
+    color: #006670;
+}
+
+.oe-factor strong small {
+    margin-left: 2px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.oe-factor>span {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.oe-track {
+    min-width: 80px;
+    height: 6px;
+    overflow: hidden;
+    background: #e5e5e5;
+    border-radius: 6px;
+}
+
+.oe-track div {
+    height: 100%;
+    border-radius: 6px;
+}
+
+.oe-factor .oe-track div {
+    background: #28a745;
+}
+
+/* ---------- Stat cards ---------- */
+.oe-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.oe-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: #e3f4fd;
+    border: 1px solid #d5e6f2;
+}
+
+.oe-stat:nth-child(even) {
+    background: #e7ecf7;
+}
+
+.oe-stat-head {
+    flex-wrap: nowrap;
+}
+
+.oe-stat-head span {
+    color: #475569;
+}
+
+.oe-stat-head strong {
+    display: block;
+    font-size: 24px;
+    color: #0f172a;
+}
+
+.oe-stat small {
+    font-size: 11px;
+    color: #475569;
+}
+
+.oe-stat .up {
+    color: #00875f;
+}
+
+.oe-stat .down {
+    color: #d92d30;
+}
+
+/* .oe-icon { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; background: #fff; border-radius: 50%; } */
+.oe-icon img {
+    width: 50px;
+    height: 50px;
+}
+
+/* ---------- Tables and chart ---------- */
+.oe-middle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.oe-table-wrap {
+    overflow-x: auto;
+}
+
+.oe-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.oe-table.oe-loss {
+    min-width: 420px;
+}
+
+.oe-table th,
+.oe-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e3e8ef;
+    text-align: left;
+}
+
+.oe-table th {
+    background: #c9dcf8;
+    font-weight: 700;
+}
+
+.oe-table td small {
+    display: block;
+    font-size: 10px;
+    color: #777;
+}
+
+.oe-chart {
+    min-width: 520px;
+}
+
+.oe-page .oe-summary {
+    margin-top: 6px;
+    text-align: center;
+    color: #555;
+}
+
+.oe-page .recharts-text {
+    font-size: 10px;
+}
+
+.oe-page .recharts-wrapper:focus:not(:focus-visible),
+.oe-page .recharts-wrapper *:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ---------- Status colours ---------- */
+.oe-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.oe-badge.yellow {
+    background: #fff5cc;
+    color: #7a6000;
+}
+
+.oe-badge.red {
+    background: #fde0dd;
+    color: #b4141b;
+}
+
+.oe-badge.green {
+    background: #dff7d6;
+    color: #236b0f;
+}
+
+.oe-badge.teal {
+    background: #d9f2ee;
+    color: #00655a;
+}
+
+.oe-badge.purple {
+    background: #eed6f8;
+    color: #5b108f;
+}
+
+.oe-badge.gray {
+    background: #e5e9ea;
+    color: #374151;
+}
+
+.oe-text.orange {
+    color: #b85c00;
+}
+
+.oe-text.red {
+    color: #d92d30;
+}
+
+.oe-text.green {
+    color: #1f8a3b;
+}
+
+.oe-text.purple {
+    color: #5b10c9;
+}
+
+.oe-view {
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+/* ---------- Shifts ---------- */
+.oe-shifts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.oe-shift {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.oe-shift strong {
+    font-size: 22px;
+}
+
+.oe-shift.teal {
+    background: #e0eff0;
+    color: #006670;
+}
+
+.oe-shift.red {
+    background: #f7e4e4;
+    color: #b4141b;
+}
+
+.oe-shift.purple {
+    background: #eadcf6;
+    color: #5b10a8;
+}
+
+/* ---------- Hover ---------- */
+.oe-stat,
+.oe-factor,
+.oe-shift {
+    transition: box-shadow 0.2s;
+}
+
+.oe-stat:hover,
+.oe-factor:hover,
+.oe-shift:hover {
+    box-shadow: 0 2px 6px rgba(11, 111, 194, 0.25);
+}
+
+.oe-table tbody tr:hover,
+.oe-chip:not(.active):hover {
+    background: #eef5fd;
+}
+
+.oe-export:hover {
+    background: #087f63;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .oe-overview {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .oe-gauge-card {
+        grid-column: 1 / -1;
+    }
+
+    .oe-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .oe-middle {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .oe-overview,
+    .oe-stats,
+    .oe-shifts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (pointer: coarse) {
+
+    .oe-chip,
+    .oe-export,
+    .oe-filters select,
+    .oe-view {
+        min-height: 40px;
+        min-width: 40px;
+    }
+}

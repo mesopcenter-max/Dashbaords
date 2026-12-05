@@ -29,6 +29,14 @@ function Home() {
           <button onClick={() => navigate("/ManagementReviewDashboard")}>
             Management Review Dashboard
           </button>
+
+          <button onClick={() => navigate("/ProductionDashboard")}>
+            ProductionDashboard
+          </button>
+
+          <button onClick={() => navigate("/OEEDashboard")}>
+            OEEDashboard
+          </button>
         </div>
       </div>
       <Footer/>
