@@ -1,5 +1,6 @@
 import "./ExecutiveCockpit.css";
 import Header from "../Components/Header/Header";
+import BackButton from "../Components/BackButton/BackButton";
     
 import {
   LineChart,
@@ -261,7 +262,10 @@ function ExecutiveCockpit() {
 
       <div className="ec-page">
         <div className="ec-topbar">
-          <div className="ec-title">Executive Cockpit</div>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <BackButton />
+            <div className="ec-title">Executive Cockpit</div>
+          </div>
 
           <div className="ec-actions">
             <button

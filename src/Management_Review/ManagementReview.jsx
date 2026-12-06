@@ -12,6 +12,7 @@ import {
 import "./ManagementReview.css";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
+import BackButton from "../Components/BackButton/BackButton";
 
 const PAGE_SIZE = 5;
 const CURRENT_USER = "Cooper";
@@ -1091,7 +1092,10 @@ export default function ManagementReviewDashboard() {
       <main className="mrd-page">
         {/* ===== Page header ===== */}
         <div className="mrd-page-header">
-          <div className="mrd-page-title">Management Review Dashboard</div>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <BackButton />
+            <div className="mrd-page-title">Management Review Dashboard</div>
+          </div>
 
           <div className="mrd-controls">
             <label className="mrd-shift-control">

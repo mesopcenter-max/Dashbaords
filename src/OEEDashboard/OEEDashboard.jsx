@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LabelList } from "recharts";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
+import BackButton from "../Components/BackButton/BackButton";
 import "./OEEDashboard.css";
 
 const ICONS = "/OEE_Dashboard";
@@ -55,8 +56,7 @@ function TopBar() {
     return (
         <div className="oe-box oe-top">
             <span>
-                <img src="/home.svg" alt="" style={{ height: 15, verticalAlign: "middle" }} />
-                <img src="/right-Icon.svg" alt="" style={{ height: 10, margin: "0 6px", verticalAlign: "middle" }} />
+                <BackButton />
                 <b className="oe-title">OEE & Analytics Dashboard</b>
             </span>
             <div className="oe-filters">

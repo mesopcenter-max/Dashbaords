@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, Cell } from "recharts";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
+import BackButton from "../Components/BackButton/BackButton";
 import "./MaintenanceDashboard.css";
 
 
@@ -39,10 +40,7 @@ function TopBar() {
     return (
         <div className="md-topbar">
             <div style={{display :"flex", alignItems: "center"}}>
-                <div style={{ display: "flex", alignItems: "center" , gap: "6px" }}>
-                    <img style={{height: "15px"}} src="/home.svg" alt="" />
-                    <img style={{height: "10px"}} src="/right-Icon.svg" alt="" />
-                </div>
+                <BackButton />
                 <b className="md-page-title">Maintenance Dashboard</b>
             </div>
             <LiveClock />

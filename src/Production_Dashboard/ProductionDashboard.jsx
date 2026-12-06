@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
+import BackButton from "../Components/BackButton/BackButton";
 import "./ProductionDashboard.css";
 
 const ICONS = "/Production_Dashboard";
@@ -52,10 +53,7 @@ function TopBar() {
     return (
         <div className="pm-box pm-top">
             <div style={{display :"flex", alignItems: "center"}}>
-                <div style={{ display: "flex", alignItems: "center" , gap: "6px" }}>
-                    <img style={{height: "15px"}} src="/home.svg" alt="" />
-                    <img style={{height: "10px"}} src="/right-Icon.svg" alt="" />
-                </div>
+                <BackButton />
                 <b className="sv-title">Production Monitoring Dashboard</b>
             </div>
             <LiveClock />

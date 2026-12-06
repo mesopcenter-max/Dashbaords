@@ -6,6 +6,7 @@ import PlanningMachines from "../Planning/PlanningMachines";
 import HeatTreatmentMachines from "../HeatTreatment/HeatTreatmentMachines";
 import DispatchControl from "../DispatchControl/DispatchControl";
 import Footer from "../Components/Footer/Footer";
+import BackButton from "../Components/BackButton/BackButton";
 import PurchaseAnalytics from "../PurchaseAnalytics/PurchaseAnalytics";
 
 const Svg = ({ children }) => (
@@ -255,6 +256,9 @@ export default function ProductionFlow({
     <>
     <Header/>
       <section className="pf-wrapper">
+        <div className="pf-backbar">
+          <BackButton />
+        </div>
         {/* ===== Top stage bar ===== */}
         <div className="pf-bar" role="tablist" aria-label="Production stages">
           {stages.map((stage, index) => {

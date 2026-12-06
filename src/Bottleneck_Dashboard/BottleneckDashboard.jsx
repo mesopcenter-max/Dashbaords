@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ResponsiveContainer, ComposedChart, Bar, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, LabelList } from "recharts";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
+import BackButton from "../Components/BackButton/BackButton";
 import "./BottleneckDashboard.css";
 
 /* ---------- Static data ---------- */
@@ -69,10 +70,7 @@ function TopBar() {
     return (
          <div className="bn-box bn-top">
             <div style={{display :"flex", alignItems: "center"}}>
-                <div style={{ display: "flex", alignItems: "center" , gap: "6px" }}>
-                    <img style={{height: "15px"}} src="/home.svg" alt="" />
-                    <img style={{height: "10px"}} src="/right-Icon.svg" alt="" />
-                </div>
+                <BackButton />
                 <b className="md-page-title">Bottleneck Analysis Dashboard</b>
             </div>
             <LiveClock />

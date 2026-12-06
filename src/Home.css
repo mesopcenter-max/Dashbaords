@@ -1,0 +1,192 @@
+/* Laning Screen - Tayyab */
+
+.home-page {
+    flex: 1;
+    box-sizing: border-box;
+    padding: 24px 20px 32px;
+    background: var(--background, #f5f7fa);
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    text-align: left;
+}
+
+.home-intro {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    animation: home-fade-up 0.4s ease both;
+}
+
+.home-heading {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #333;
+}
+
+.home-sub {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--gray, #74777c);
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ---------- card ---------- */
+.home-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 92px;
+    padding: 16px;
+    border: 1px solid var(--border, #e9edf2);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 63, 135, 0.07);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    animation: home-fade-up 0.45s ease both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* blue accent line that grows in on hover */
+.home-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--blue, #2281da);
+    transform: scaleY(0);
+    transition: transform 0.2s ease;
+}
+
+.home-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--light-blue, #d0dff8);
+    box-shadow: 0 8px 18px rgba(34, 129, 218, 0.18);
+}
+
+.home-card:hover::before {
+    transform: scaleY(1);
+}
+
+.home-card:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+.home-card:focus-visible {
+    outline: 2px solid var(--blue, #2281da);
+    outline-offset: 2px;
+}
+
+.home-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--blue-light, #eaf2ff);
+    color: var(--blue, #2281da);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+
+.home-card:hover .home-card-icon {
+    background: var(--blue, #2281da);
+    color: #fff;
+    transform: scale(1.08) rotate(-6deg);
+}
+
+.home-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.home-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c6496;
+    transition: color 0.2s ease;
+}
+
+.home-card:hover .home-card-title {
+    color: var(--blue, #2281da);
+}
+
+.home-card-desc {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--gray, #74777c);
+}
+
+.home-card-arrow {
+    flex-shrink: 0;
+    height: 12px;
+    opacity: 0.45;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.home-card:hover .home-card-arrow {
+    opacity: 1;
+    transform: translateX(5px);
+}
+
+@keyframes home-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- tablet / mobile ---------- */
+@media (max-width: 600px) {
+    .home-page {
+        padding: 16px 12px 24px;
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* touch screens: no hover lift */
+@media (hover: none) {
+    .home-card:hover {
+        transform: none;
+    }
+}
+
+/* respect "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+
+    .home-intro,
+    .home-card {
+        animation: none;
+    }
+
+    .home-card,
+    .home-card-icon,
+    .home-card-arrow {
+        transition: none;
+    }
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Cell, LabelList, ReferenceLine } from "recharts";
 import Header from "../Components/Header/Header";
 import Footer from "../Components/Footer/Footer";
+import BackButton from "../Components/BackButton/BackButton";
 import "./SupervisorDashboard.css";
 
 const ICONS = "/Supervisor_Dashboard";
@@ -62,10 +63,7 @@ function TopBar() {
     return (
         <div className="sv-box sv-top">
             <div style={{display :"flex", alignItems: "center"}}>
-                <div style={{ display: "flex", alignItems: "center" , gap: "6px" }}>
-                    <img style={{height: "15px"}} src="/home.svg" alt="" />
-                    <img style={{height: "10px"}} src="/right-Icon.svg" alt="" />
-                </div>
+                <BackButton />
                 <b className="sv-title">Supervisor Dashboard (Workload & Planning)</b>
             </div>
             <div className="sv-user">
