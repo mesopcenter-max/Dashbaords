@@ -4,8 +4,9 @@ import ExecutiveCockpit from "../Executive_Cockpit/ExecutiveCockpit";
 import Header from "../Components/Header/Header";
 import PlanningMachines from "../Planning/PlanningMachines";
 import HeatTreatmentMachines from "../HeatTreatment/HeatTreatmentMachines";
-
-
+import DispatchControl from "../DispatchControl/DispatchControl";
+import Footer from "../Components/Footer/Footer";
+import PurchaseAnalytics from "../PurchaseAnalytics/PurchaseAnalytics";
 
 const Svg = ({ children }) => (
   <svg
@@ -193,7 +194,7 @@ const StagePlaceholder = ({ stage }) => (
   </div>
 );
 
-const PurchasePage = (p) => <StagePlaceholder {...p} />;
+const PurchasePage = (p) => <PurchaseAnalytics/>;
 const PlanningPage = (p) => <PlanningMachines />;
 const StoresPage = (p) => <StagePlaceholder {...p} />;
 const RmCuttingPage = (p) => <StagePlaceholder {...p} />;
@@ -202,7 +203,7 @@ const MachiningPage = (p) => <StagePlaceholder {...p} />;
 const HeatTreatmentPage = (p) => <HeatTreatmentMachines />;
 const LaboratoryPage = (p) => <StagePlaceholder {...p} />;
 const InspectionPage = (p) => <StagePlaceholder {...p} />;
-const DispatchPage = (p) => <StagePlaceholder {...p} />;
+const DispatchPage = (p) => <DispatchControl />;
 
 const STAGE_PAGES = {
   purchase: PurchasePage,
@@ -299,6 +300,7 @@ export default function ProductionFlow({
           <ActivePage stage={activeStage} />
         </div>
       </section>
+      <Footer/>
     </>
   );
 }

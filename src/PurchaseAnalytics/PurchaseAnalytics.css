@@ -1,0 +1,287 @@
+/* =========================================
+   PURCHASE — MATERIAL & ANALYTICS VIEW
+   (all class names start with "pa-")
+========================================= */
+
+.pa-page {
+  box-sizing: border-box;
+  width: 100%;
+  /* padding: 10px 12px 20px; */
+  background: #f4f6fb;
+  color: #1c2233;
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 12px;
+}
+
+.pa-page *,
+.pa-page *::before,
+.pa-page *::after {
+  box-sizing: border-box;
+}
+
+.pa-page h2,
+.pa-page h3,
+.pa-page p {
+  margin: 0;
+}
+
+/* ---------- Header ---------- */
+
+.pa-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid #e3e6ef;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pa-title {
+  color: #2f5fb3;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pa-subtitle {
+  margin-top: 6px;
+  color: #7b8196;
+  font-size: 10.5px;
+}
+
+.pa-pill-drill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1.5px solid #22c55e;
+  border-radius: 20px;
+  background: #fff;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pa-pill-drill i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* ---------- Rows of two cards ---------- */
+
+.pa-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.pa-card {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(20, 30, 70, 0.06);
+}
+
+.pa-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pa-card-top h3 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Legend ---------- */
+
+.pa-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 9.5px;
+  color: #333;
+}
+
+.pa-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pa-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* ---------- Heat map ---------- */
+
+.pa-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pa-heat {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.pa-heat th {
+  padding-bottom: 8px;
+  color: #444;
+  font-size: 9px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.pa-heat td {
+  padding: 3px;
+  text-align: center;
+}
+
+.pa-heat .pa-heat-name {
+  width: 110px;
+  padding-right: 8px;
+  color: #1c2233;
+  font-size: 10.5px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pa-heat th.pa-heat-name {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pa-cell {
+  display: block;
+  width: 100%;
+  min-width: 18px;
+  height: 20px;
+  border-radius: 3px;
+}
+
+.pa-heat-foot {
+  padding-top: 8px !important;
+  color: #7b8196;
+  font-size: 7.5px;
+}
+
+/* ---------- Chart ---------- */
+
+.pa-chart {
+  width: 100%;
+  height: 320px;
+}
+
+/* ---------- Tables (Consumables / Tools) ---------- */
+
+.pa-table-title {
+  margin-bottom: 12px !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pa-table {
+  width: 100%;
+  min-width: 420px;
+  border: 1px solid #e3e6ef;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.pa-table th {
+  padding: 10px 12px;
+  background: #f3f4f7;
+  color: #444b60;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.pa-table td {
+  padding: 14px 12px;
+  border-top: 1px solid #f0f2f7;
+  color: #1c2233;
+  font-size: 10.5px;
+}
+
+/* ---------- Status pills ---------- */
+
+.pa-pill {
+  display: inline-block;
+  min-width: 68px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pa-pill-low {
+  background: #f97316;
+}
+
+.pa-pill-order {
+  background: #1d4ed8;
+}
+
+.pa-pill-ok {
+  background: #16a34a;
+}
+
+/* =========================================
+   TABLET (one card per row)
+========================================= */
+
+@media (max-width: 1024px) {
+  .pa-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pa-chart {
+    height: 300px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .pa-page {
+    padding: 10px 8px 16px;
+  }
+
+  .pa-pill-drill {
+    white-space: normal;
+  }
+
+  .pa-card {
+    padding: 12px;
+  }
+
+  .pa-chart {
+    height: 260px;
+  }
+}

@@ -9,7 +9,7 @@ function Home() {
     <>
       <Header />
       <div>
-        <div>
+        <div style={{ display: "flex", gap: "10px" }}>
           <button onClick={() => navigate("/ExecutiveCockpit")}>
             Executive Cockpit
           </button>
